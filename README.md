@@ -1,983 +1,340 @@
-<a id="top"></a>
-
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=venom&color=0:0F2027,50:2E86DE,100:8E44AD&height=260&section=header&text=TMDT&fontSize=96&fontColor=ffffff&fontAlignY=42&animation=twinkling&desc=Tutor%20Marketplace%20%E2%80%A2%20Android%20%C3%97%20Firebase%20%C3%97%20VNPay&descSize=20&descAlignY=66" alt="TMDT banner" width="100%"/>
+# 🛍️ NT Fashion
 
-<a href="https://github.com/pvhNam/TMDT_CK">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=21&duration=3200&pause=900&color=36D1DC&center=true&vCenter=true&width=700&lines=T%C3%ACm+gia+s%C6%B0+ph%C3%B9+h%E1%BB%A3p+trong+v%C3%A0i+ch%E1%BA%A1m+%F0%9F%8E%93;%C4%90%C4%83ng+k%C3%BD+l%E1%BB%9Bp+%E2%80%A2+Thanh+to%C3%A1n+%E2%80%A2+Qu%E1%BA%A3n+l%C3%BD+h%E1%BB%93+s%C6%A1+%F0%9F%9A%80;Android+%C3%97+Firebase+%C3%97+VNPay+%F0%9F%94%A5" alt="Typing SVG" />
-</a>
+### Website thương mại điện tử thời trang — xây dựng và kiểm thử
 
-<br/><br/>
-
-![Android](https://img.shields.io/badge/Android-10%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![Java](https://img.shields.io/badge/Java-JDK%2021-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![Firebase](https://img.shields.io/badge/Firebase-Auth%20%2B%20Firestore-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)
-![Gradle](https://img.shields.io/badge/Gradle-Kotlin%20DSL-02303A?style=for-the-badge&logo=gradle&logoColor=white)
-![VNPay](https://img.shields.io/badge/VNPay-TEST-0A5CA8?style=for-the-badge)
-
-![Status](https://img.shields.io/badge/Status-Active%20Development-2E86DE?style=flat-square&logo=githubactions&logoColor=white)
-![PRs](https://img.shields.io/badge/PRs-Welcome-brightgreen?style=flat-square)
-![Stars](https://img.shields.io/github/stars/pvhNam/TMDT_CK?style=flat-square&logo=github&color=F1C40F)
-![Issues](https://img.shields.io/github/issues/pvhNam/TMDT_CK?style=flat-square&color=E74C3C)
-![Last commit](https://img.shields.io/github/last-commit/pvhNam/TMDT_CK?style=flat-square&color=8E44AD)
-![Commit activity](https://img.shields.io/github/commit-activity/t/pvhNam/TMDT_CK?style=flat-square&color=2E86DE)
-![Repo size](https://img.shields.io/github/repo-size/pvhNam/TMDT_CK?style=flat-square&color=27AE60)
-![Top language](https://img.shields.io/github/languages/top/pvhNam/TMDT_CK?style=flat-square&color=ED8B00)
-
-<br/>
-
-**[🚀 Bắt đầu](#bat-dau) &nbsp;•&nbsp; [✨ Tính năng](#tinh-nang) &nbsp;•&nbsp; [🏗️ Kiến trúc](#kien-truc) &nbsp;•&nbsp; [🗃️ Dữ liệu](#du-lieu) &nbsp;•&nbsp; [⚙️ Cấu hình](#cau-hinh) &nbsp;•&nbsp; [🤝 Phát triển](#phat-trien) &nbsp;•&nbsp; [📦 Phát hành](#phat-hanh) &nbsp;•&nbsp; [🩺 Sự cố](#su-co) &nbsp;•&nbsp; [❓ FAQ](#faq)**
+![Java](https://img.shields.io/badge/Java-21-007396?logo=openjdk&logoColor=white)
+![Jakarta EE](https://img.shields.io/badge/Jakarta_Servlet-6.0-orange)
+![MySQL](https://img.shields.io/badge/MySQL-8.x-4479A1?logo=mysql&logoColor=white)
+![Tomcat](https://img.shields.io/badge/Tomcat-10.1-F8DC75?logo=apachetomcat&logoColor=black)
+![Gradle](https://img.shields.io/badge/Build-Gradle-02303A?logo=gradle&logoColor=white)
+![JUnit](https://img.shields.io/badge/Test-JUnit_5-25A162?logo=junit5&logoColor=white)
+![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub_Actions-2088FF?logo=githubactions&logoColor=white)
 
 </div>
 
-<img src="https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png" width="100%" alt="divider"/>
+**NT Fashion** là đồ án xây dựng và kiểm thử website thương mại điện tử thời trang. Hệ thống kết nối trải nghiệm mua hàng của khách với công việc vận hành cửa hàng: từ chọn biến thể (màu, kích cỡ), tính ưu đãi và đặt hàng đến nhập kho, giao hàng, gửi hóa đơn và báo cáo doanh thu.
 
-> [!NOTE]
-> **TMDT** là ứng dụng Android dành cho **học viên** và **gia sư**. Giao diện theo thiết kế Figma (`thiết kế giao diện mobile_1.docx`); dữ liệu rút gọn từ `03_Thiet_ke_CSDL_v4.md`, chỉ giữ các luồng nghiệp vụ đang dùng.
+Website được phát triển theo mô hình **MVC** với **Java 21, Jakarta Servlet/JSP và MySQL**, gồm hai khu vực chính: **cửa hàng trực tuyến** và **trang quản trị**.
 
-<!--
-  ẢNH CHỤP MÀN HÌNH — bỏ comment và thay đường dẫn khi đã có ảnh:
+## 📑 Mục lục
 
-  <div align="center">
-    <img src="docs/screenshots/home.png"    width="22%" alt="Trang chủ"/>
-    <img src="docs/screenshots/profile.png" width="22%" alt="Cá nhân"/>
-    <img src="docs/screenshots/tutor.png"   width="22%" alt="Đăng ký gia sư"/>
-    <img src="docs/screenshots/payment.png" width="22%" alt="Thanh toán"/>
-  </div>
--->
-
-<a id="tong-quan"></a>
-
-## 🧭 Tổng quan nhanh
-
-| Thuộc tính | Giá trị |
-| --- | --- |
-| 📦 Loại sản phẩm | Ứng dụng di động Android (Java, Fragment + XML) |
-| 📲 Nền tảng tối thiểu | Android 10 |
-| ☕ Môi trường build | JDK 21, Gradle (Kotlin DSL) |
-| 🔑 Xác thực | Firebase Authentication — Email/Password |
-| 🔥 Cơ sở dữ liệu | Cloud Firestore + Security Rules |
-| 💳 Thanh toán | VNPay TEST (WebView) |
-| ☁️ Firebase project | `tmdt-3e274` |
-| 🌿 Nhánh chính | `main` |
-| 🚦 Trạng thái | Đang phát triển tích cực |
-
-<a id="noi-bat"></a>
-
-## 🌟 Điểm nổi bật
-
-<table>
-<tr>
-<td align="center" width="33%">
-
-<img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f50d/512.gif" alt="🔍" width="56" height="56">
-
-### Tìm kiếm thông minh
-Tìm **không dấu**, lọc theo môn, danh sách gia sư **cập nhật thời gian thực** từ Firestore.
-
-</td>
-<td align="center" width="33%">
-
-<img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f393/512.gif" alt="🎓" width="56" height="56">
-
-### Chuyển vai trò linh hoạt
-Học viên đăng ký làm gia sư, chờ duyệt `PENDING`, rồi **chuyển qua lại** hai vai trò ngay trong app.
-
-</td>
-<td align="center" width="33%">
-
-<img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f4b3/512.gif" alt="💳" width="56" height="56">
-
-### Thanh toán có chữ ký
-VNPay TEST trong WebView, chỉ ghi nhận thành công khi phản hồi có **chữ ký hợp lệ**.
-
-</td>
-</tr>
-<tr>
-<td align="center" width="33%">
-
-<img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f512/512.gif" alt="🔒" width="56" height="56">
-
-### Phân quyền chặt chẽ
-Firestore Rules theo **UID**, chặn nâng quyền và chặn client sửa danh mục gia sư.
-
-</td>
-<td align="center" width="33%">
-
-<img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f9f9/512.gif" alt="🧹" width="56" height="56">
-
-### Không dữ liệu giả
-Database trống thì hiển thị trống — ứng dụng **không** chèn danh sách giả.
-
-</td>
-<td align="center" width="33%">
-
-<img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f9ea/512.gif" alt="🧪" width="56" height="56">
-
-### Kiểm thử an toàn
-Auth và Rules chạy trên **Emulator localhost**, không ghi dữ liệu lên Firebase thật.
-
-</td>
-</tr>
-</table>
-
-<img src="https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png" width="100%" alt="divider"/>
-
-## 📚 Mục lục
-
-<table>
-<tr>
-<td valign="top">
-
-1. [🧭 Tổng quan nhanh](#tong-quan)
-2. [🌟 Điểm nổi bật](#noi-bat)
-3. [✨ Tính năng](#tinh-nang)
-4. [👥 Vai trò và phân quyền](#vai-tro)
-5. [🏗️ Kiến trúc](#kien-truc)
-6. [🗃️ Mô hình dữ liệu](#du-lieu)
-7. [🚀 Bắt đầu nhanh](#bat-dau)
-
-</td>
-<td valign="top">
-
-8. [⚙️ Cấu hình môi trường](#cau-hinh)
-9. [🤝 Quy trình phát triển](#phat-trien)
-10. [🧪 Kiểm thử](#kiem-thu)
-11. [📦 Phát hành](#phat-hanh)
-12. [🔐 Bảo mật](#bao-mat)
-13. [⚠️ Giới hạn đã biết](#gioi-han)
-14. [🩺 Xử lý sự cố](#su-co)
-
-</td>
-<td valign="top">
-
-15. [❓ Câu hỏi thường gặp](#faq)
-16. [📖 Thuật ngữ](#thuat-ngu)
-17. [🗺️ Lộ trình](#lo-trinh)
-18. [📚 Tài liệu](#tai-lieu)
-19. [📜 Giấy phép](#giay-phep)
-20. [💬 Đóng góp và liên hệ](#lien-he)
-21. [🙏 Ghi nhận](#ghi-nhan)
-
-</td>
-</tr>
-</table>
+1. [Thành viên và phân công](#-thành-viên-và-phân-công)
+2. [Tính năng chính](#-tính-năng-chính)
+3. [Công nghệ sử dụng](#-công-nghệ-sử-dụng)
+4. [Cài đặt và khởi động](#-cài-đặt-và-khởi-động)
+5. [Hướng dẫn sử dụng](#-hướng-dẫn-sử-dụng)
+6. [Kiến trúc và cấu trúc dự án](#-kiến-trúc-và-cấu-trúc-dự-án)
+7. [Kiểm thử và đảm bảo chất lượng](#-kiểm-thử-và-đảm-bảo-chất-lượng)
+8. [Quy trình làm việc nhóm](#-quy-trình-làm-việc-nhóm)
+9. [Mức độ hoàn thành và hạn chế](#-mức-độ-hoàn-thành-và-hạn-chế)
 
 ---
 
-<a id="tinh-nang"></a>
+## 👥 Thành viên và phân công
 
-## ✨ Tính năng
+| STT | Họ và tên | MSSV | Vai trò | Số commit* |
+| :---: | --- | :---: | --- | :---: |
+| 1 | Phạm Văn Hoài Nam | 23130200 | Nhóm trưởng, phát triển nghiệp vụ, kiểm thử tích hợp, CI/CD | 219 |
+| 2 | Nguyễn Quang Thành | 23130307 | Phát triển nghiệp vụ, thanh toán, kiểm thử quản trị | 197 |
+| 3 | Ngô Quang Khánh | 23130152 | Thực thi kiểm thử phía khách hàng, sửa lỗi bảo mật và nghiệp vụ | 35 |
+| 4 | Nguyễn Đức Khải | 23130142 | Phát triển chức năng phía khách hàng | 35 |
 
-| | Hạng mục | Mô tả | Trạng thái |
-| :-: | --- | --- | :-: |
-| 🔑 | **Xác thực** | Email/Password, xác nhận mật khẩu, lưu phiên, quên mật khẩu qua email | ✅ Hoàn tất |
-| 🏠 | **Trang chủ** | Banner, tìm kiếm không dấu, lọc theo môn, danh sách gia sư thời gian thực | ✅ Hoàn tất |
-| 👤 | **Hồ sơ cá nhân** | Thông tin, địa chỉ, số điện thoại, ảnh đại diện, cấp học, mục tiêu | ✅ Hoàn tất |
-| 🎓 | **Đăng ký gia sư** | Nhập → xem lại → gửi; hồ sơ `PENDING` chờ duyệt; chuyển đổi vai trò | ✅ Hoàn tất |
-| 💳 | **Thanh toán** | VNPay TEST trong WebView, chỉ ghi nhận khi phản hồi có chữ ký hợp lệ | ✅ Hoàn tất |
-| 🛡️ | **Phân quyền dữ liệu** | Firestore Rules theo UID, chặn nâng quyền, chặn client sửa danh mục | ✅ Hoàn tất |
-| 📱 | **Xác thực điện thoại** | OTP, chức năng bổ sung | ⚙️ Tùy chọn |
-| 📅 | **Lịch học** | Màn hình chờ | 🚧 Đang phát triển |
-| 💬 | **Tin nhắn** | Màn hình chờ | 🚧 Đang phát triển |
+<sub>*Tính trên toàn bộ nhánh tại ngày 27/11/2026, đã gộp các tên tác giả khác nhau của cùng một người và gồm cả commit gộp nhánh. Số commit chỉ là chỉ báo tham khảo, không phản ánh đầy đủ khối lượng công việc.</sub>
 
-### 🎓 Hành trình đăng ký làm gia sư
+### 🧑‍💼 Phạm Văn Hoài Nam — Nhóm trưởng
 
-```mermaid
-journey
-    title Từ học viên đến gia sư
-    section Đăng ký
-      Nhập thông tin: 5: Học viên
-      Xem lại hồ sơ: 4: Học viên
-      Gửi lên Firebase: 5: Học viên
-    section Xét duyệt
-      Hồ sơ ở trạng thái PENDING: 3: Quản trị viên
-      Quản trị viên duyệt: 5: Quản trị viên
-    section Sử dụng
-      Chuyển qua gia sư: 5: Gia sư
-      Chuyển lại học viên: 4: Gia sư
-```
+> Khởi tạo repository, định hướng kiến trúc, phụ trách vận hành, triển khai và kiểm thử tích hợp.
 
-### 💸 Luồng thanh toán
+**Phát triển chức năng**
+- **Nền tảng dự án:** khởi tạo repo (10/2025), dựng model, controller, trang chủ, giới thiệu, tin tức và bộ sưu tập theo MVC; chuyển trang `about` từ HTML sang JSP.
+- **Giỏ hàng, thanh toán và đơn hàng:** xây phần giảm giá, thanh toán giỏ hàng, trừ tồn kho khi đặt thành công, áp voucher trong giỏ và trang chi tiết đơn hàng. Làm lại lịch sử đơn thành các tab *Tất cả, Chưa giao, Đang giao, Đã giao, Đã hủy*.
+- **Quản trị:** khởi tạo trang admin, quản lý voucher, quản lý nhân viên (thêm, xóa, đổi mật khẩu, giới hạn quyền, nhánh `HR_Management`), quản lý đơn hàng kèm **thời gian nhận hàng**.
+- **Sản phẩm và kho:** quản lý kho theo màu và kích cỡ, thêm nhiều ảnh cho một sản phẩm, tách phiếu nhập kho thành trang riêng và xuất Excel.
+- **Báo cáo:** xuất báo cáo kho và doanh thu theo ngày, tháng; tách thành **trang báo cáo doanh thu riêng** có in và xuất Excel.
+- **Tài khoản và thông báo:** quên mật khẩu qua email, trang thông tin cá nhân, hạng thành viên, thông báo đơn qua email và SMS (webhook), bước đầu tích hợp VNPay.
+- **Hóa đơn, chiến dịch, liên hệ:** lập hóa đơn cá nhân hoặc công ty và gửi email (kể cả khi chạy Tomcat từ IntelliJ), trang chiến dịch khuyến mãi, hộp thư liên hệ.
 
-```mermaid
-flowchart LR
-    A(["🎒 Học viên<br/>thanh toán"]):::student --> B(["💳 VNPay<br/>trả kết quả"]):::pay
-    B --> C(["🎓 Gia sư<br/>báo hoàn thành buổi"]):::tutor
-    C --> D(["✅ Học viên<br/>xác nhận"]):::student
-    D --> E(["🧾 Quản trị viên<br/>lập chi trả tháng"]):::admin
+**Hạ tầng và DevOps**
+- Viết workflow **GitHub Actions CI/CD** (build WAR bằng Gradle, chuyển tệp qua SSH, chạy migration, triển khai lên Tomcat) và sửa các lỗi triển khai.
+- Dùng cơ sở dữ liệu dùng chung (TiDB) trong giai đoạn đầu để cả nhóm cùng làm việc, sau đó chuyển lại kết nối local; sửa đường dẫn controller, tách CSS khỏi JSP.
+- Quản lý repo: tạo nhánh, duyệt và gộp pull request của cả nhóm (smoke test, kiểm thử khách hàng, kiểm thử admin...).
 
-    classDef student fill:#E8F4FD,stroke:#2E86DE,color:#0B3D66,stroke-width:2px;
-    classDef pay fill:#FFF4E0,stroke:#F39C12,color:#6B4400,stroke-width:2px;
-    classDef tutor fill:#E9F9EF,stroke:#27AE60,color:#0F4D27,stroke-width:2px;
-    classDef admin fill:#F3E8FD,stroke:#8E44AD,color:#3F1659,stroke-width:2px;
-```
+**Kiểm thử**
+- Phụ trách **kiểm thử tích hợp và hồi quy** (hồ sơ W7–W10) cho giỏ hàng, đơn hàng, tồn kho, voucher, thanh toán và phân quyền.
+- Sửa các lỗi phát hiện: phân quyền admin, badge giỏ hàng, tồn kho, xung đột khi dọn giỏ lúc thanh toán COD, chặn tab giỏ cũ ghi đè, xử lý thao tác trùng hoặc đồng thời, cho phép giảm số lượng khi giỏ vượt tồn kho, đọc đúng tồn kho theo màu và kích cỡ cho khách chưa đăng nhập.
+
+### 🧑‍💻 Nguyễn Quang Thành
+
+> Xây dựng bộ khung giao diện, giỏ hàng, thanh toán MoMo, sổ địa chỉ, đánh giá sản phẩm và phụ trách kiểm thử quản trị.
+
+**Phát triển chức năng**
+- **Khởi đầu dự án (11/2025):** kết nối MySQL, dựng trang `index` (header, footer, logo), chỉnh font và màu sắc.
+- **Giỏ hàng:** servlet và controller giỏ hàng, **lưu giỏ theo tài khoản trong database**, sửa lỗi cập nhật số lượng.
+- **Lịch sử mua hàng:** thêm xem lịch sử đơn và trạng thái đơn đã đặt.
+- **Quản trị:** thiết kế lại giao diện admin, dashboard, trang quản lý khách hàng (`admin-user`), phân quyền admin.
+- **Tìm kiếm sản phẩm** và **đa ngôn ngữ** Việt–Anh; sửa tiếng Việt không dấu thành có dấu.
+- **Thanh toán MoMo / chuyển khoản:** `MomoService`, nút thanh toán MoMo, callback xử lý kết quả, hiển thị phương thức thanh toán, cộng doanh thu MoMo vào báo cáo; refactor `OrderDAO` (dùng `mapOrder`) và trạng thái đơn trong model `Order`.
+- **Sổ địa chỉ giao hàng:** `AddressDAO`, trang danh sách địa chỉ, thêm, sửa, xóa, lấy tỉnh thành từ API.
+- **Đánh giá sản phẩm** (31/08/2026): giao diện và luồng gửi đánh giá.
+- **Hạ tầng:** **chuyển dự án từ Maven sang Gradle** (06/2026), dọn thư mục thừa.
+
+**Kiểm thử quản trị**
+- Xây bộ test JUnit và robustness cho Admin trong [`src/test/java/admin`](src/test/java/admin): `AdminAccessTest`, `AdminCrudTest`, `AdminModulesTest`, `AdminInputRobustnessTest`, `AdminProductRobustnessTest`, `AdminVoucherRobustnessTest`.
+- Sửa lỗi tìm được: kiểm tra giá và tồn, đảm bảo transaction khi lưu sản phẩm (BUG-ADM); kiểm tra miền giá trị, ngày hết hạn và mã trùng của voucher (BUG-05, BUG-ADM-07); xử lý ID không hợp lệ khi mở trang sửa tin tức (BUG-ADM-09).
+
+### 🧑‍🔬 Ngô Quang Khánh
+
+> Thực thi kiểm thử phía khách hàng; trực tiếp sửa lỗi bảo mật, xác thực dữ liệu và nghiệp vụ theo từng mã lỗi (ST-xx, IS-xx, W1-xx).
+
+**Bảo mật và phiên làm việc**
+- `AdminAuthFilter` kiểm tra quyền trang quản trị; bỏ tài khoản admin viết cứng trong mã (ST-09, ST-10, IS-02).
+- Chống giả mạo yêu cầu (**CSRF**) cho mọi POST, đổi nút xóa từ GET sang form POST (W1-04); sửa thông báo khi thiếu hoặc sai mã CSRF (ST-45).
+- Mã hóa dữ liệu khi in ra trang (**chống XSS**) cho từ khóa, tin tức, link ảnh (ST-13, ST-17, ST-18–20); thêm `state` chống giả mạo cho đăng nhập Google.
+- Đổi mã phiên sau khi đăng nhập (ST-21); đọc lại quyền từ DB mỗi lần vào trang quản trị để chặn ngay tài khoản bị xóa hoặc hạ quyền (ST-22).
+
+**Xác thực dữ liệu và tài khoản**
+- Kiểm tra họ tên, email, số điện thoại khi đăng ký và thêm/sửa địa chỉ (ST-14, IS-12, IS-13); dùng chung quy định mật khẩu mạnh (ST-15, IS-08).
+- Sửa luồng **quên mật khẩu bằng OTP**: thông báo chung, kiểm tra OTP, giới hạn 5 lần sai, hết hạn sau 5 phút (ST-31, ST-38–41).
+
+**Nghiệp vụ đặt hàng và voucher**
+- Giữ voucher khi tạo đơn online, trả lại khi thất bại hoặc quá 15 phút (ST-16, IS-05); chặn đặt đơn trùng; hủy đơn trả lại tồn kho và voucher; xử lý thanh toán khi hết hàng (ST-30, ST-04, ST-05, ST-37).
+- Thêm ngày bắt đầu voucher và cho Admin tạo voucher riêng (ST-42, ST-43); làm tròn tổng tiền một lần ở tổng cuối (ST-44).
+- Hoàn thiện điều kiện **chỉ khách đã mua và nhận hàng mới được đánh giá** sản phẩm.
+
+**Tìm kiếm, lọc và giao diện**
+- Sắp xếp tên theo bảng chữ cái tiếng Việt, ô tìm kiếm chuyển sang trang Sản phẩm, lọc đúng danh mục, giữ đủ bộ lọc khi đổi từng điều kiện (ST-11, ST-12, ST-35, ST-36).
+- Sửa nút `+` / `−` trong giỏ hàng, trang lỗi chung tiếng Việt, đổi ngôn ngữ cho trạng thái đơn, thẻ viewport, vị trí ô vàng của menu (ST-24, ST-26–29).
+- Đưa migration 004 và `gradle-wrapper.jar` lên Git để cả nhóm dựng lại được môi trường (ST-25).
+
+**Thực thi kiểm thử:** ghi test case và lỗi vào bảng chung, thực hiện trên nhánh `TEST/Execution-Customer` và kiểm tra lại các bản sửa ở `FIX/RE-TESTING`.
+
+### 🧑‍🎨 Nguyễn Đức Khải
+
+> Phát triển và hoàn thiện trải nghiệm mua sắm phía khách hàng.
+
+- **Bộ sưu tập và danh mục:** hoàn thiện chức năng bộ sưu tập, tách sản phẩm theo danh mục; sửa bộ lọc danh mục ở trang Cửa hàng; sửa nút *Xem tất cả sản phẩm* ở trang chủ.
+- **Chuẩn hóa kiến trúc:** đưa trang chủ về servlet xử lý, thêm controller cho trang giới thiệu, chuyển `product_details`, `about` và giỏ hàng sang **JSTL**; chỉnh header và dropdown tài khoản.
+- **Đăng nhập Google OAuth 2.0:** tích hợp đăng nhập bằng Google, sau đó sửa lỗi sau khi chuyển sang Gradle và sửa đường dẫn trong `web.xml`.
+- **Mua ngay và Thêm vào giỏ:** thêm nút *Mua ngay* ở trang chủ, trang cửa hàng và chi tiết sản phẩm; mở **modal chọn màu, kích cỡ, số lượng** trước khi thêm; *Thêm vào giỏ* giữ nguyên trang và hiện thông báo ngắn; đồng bộ logic hai nút giữa các trang.
+- **Giỏ hàng:** hiển thị màu và kích cỡ từng món, sửa lỗi xóa sản phẩm không thành công.
+
+### 📅 Các mốc phát triển theo lịch sử Git
 
 <details>
-<summary><b>🔍 Xem sơ đồ tuần tự chi tiết (bấm để mở)</b></summary>
+<summary>Xem chi tiết các mốc</summary>
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor HV as 🎒 Học viên
-    participant App as 📱 Ứng dụng
-    participant VNP as 💳 VNPay TEST
-    actor GS as 🎓 Gia sư
-    actor QT as 🛠️ Quản trị viên
-
-    rect rgb(232, 244, 253)
-    HV->>App: Thanh toán đăng ký đã duyệt
-    App->>VNP: Mở cổng thanh toán (WebView)
-    VNP-->>App: Kết quả kèm chữ ký hợp lệ
-    end
-    rect rgb(233, 249, 239)
-    GS->>App: Báo hoàn thành buổi học
-    HV->>App: Xác nhận hoàn thành
-    end
-    rect rgb(243, 232, 253)
-    QT->>App: Lập bảng chi trả theo tháng
-    end
-```
+| Giai đoạn | Công việc tiêu biểu |
+| --- | --- |
+| 10–12/2025 | Khởi tạo repository, kết nối MySQL, lưu giỏ hàng theo tài khoản và phát triển luồng đặt đơn. [Khởi tạo](https://github.com/pvhNam/nt-fashion-ecommerce-testing/commit/a24ca82) · [MySQL](https://github.com/pvhNam/nt-fashion-ecommerce-testing/commit/2e3e05d) · [Giỏ hàng](https://github.com/pvhNam/nt-fashion-ecommerce-testing/commit/15ca0e7) |
+| 01–03/2026 | Mở rộng hồ sơ, giao diện Việt–Anh, voucher quản trị và bộ sưu tập theo danh mục. [Hồ sơ](https://github.com/pvhNam/nt-fashion-ecommerce-testing/commit/36ec557) · [Việt–Anh](https://github.com/pvhNam/nt-fashion-ecommerce-testing/commit/5591de2) · [Bộ sưu tập](https://github.com/pvhNam/nt-fashion-ecommerce-testing/commit/0b581f3) |
+| 04–06/2026 | Quản lý nhân viên, MoMo, đăng nhập Google, workflow triển khai và chuyển sang Gradle. [Nhân viên](https://github.com/pvhNam/nt-fashion-ecommerce-testing/commit/17cf157) · [MoMo](https://github.com/pvhNam/nt-fashion-ecommerce-testing/commit/f4716c2) · [Google OAuth](https://github.com/pvhNam/nt-fashion-ecommerce-testing/commit/769b084) · [CI/CD](https://github.com/pvhNam/nt-fashion-ecommerce-testing/commit/e19b897) · [Gradle](https://github.com/pvhNam/nt-fashion-ecommerce-testing/commit/e66cae3) |
+| 08–09/2026 | Tách trang báo cáo doanh thu và phiếu nhập. Bổ sung đánh giá, hạng thành viên, thông báo đơn và bắt đầu tích hợp VNPay. [Doanh thu](https://github.com/pvhNam/nt-fashion-ecommerce-testing/commit/06a2b4b) · [Nhập kho](https://github.com/pvhNam/nt-fashion-ecommerce-testing/commit/792d363) · [Đánh giá](https://github.com/pvhNam/nt-fashion-ecommerce-testing/commit/fba2a33) · [Thông báo đơn](https://github.com/pvhNam/nt-fashion-ecommerce-testing/commit/5c14268) |
+| 10–11/2026 | Kiểm thử môi trường, luồng khách hàng, quản trị và tích hợp. Sửa phân quyền, OTP, tồn kho, voucher và điều kiện đánh giá. Bổ sung thời gian giao hàng, chiến dịch, liên hệ và gửi hóa đơn. [Smoke test](https://github.com/pvhNam/nt-fashion-ecommerce-testing/commit/7960a2e) · [Admin](https://github.com/pvhNam/nt-fashion-ecommerce-testing/commit/52a9777) · [Khách hàng](https://github.com/pvhNam/nt-fashion-ecommerce-testing/commit/ffcd545) · [Tích hợp](https://github.com/pvhNam/nt-fashion-ecommerce-testing/commit/a0cccdc) · [Hóa đơn](https://github.com/pvhNam/nt-fashion-ecommerce-testing/commit/7d123e2) |
 
 </details>
 
-<details>
-<summary><b>🗑️ Đã loại bỏ khỏi phạm vi (bấm để xem)</b></summary>
+---
 
-<br/>
+## ✨ Tính năng chính
 
-Tin đăng / ứng tuyển / lời mời · minh chứng bằng cấp · hợp đồng chống dạy ngoài · học thử / điểm danh · đánh giá · cấu hình hệ thống.
+### Khách hàng
 
-Chi tiết: [FIRESTORE_SCHEMA.md](FIRESTORE_SCHEMA.md)
+- **Tài khoản và hồ sơ** — Đăng ký, đăng nhập bằng tài khoản hoặc Google, đặt lại mật khẩu qua OTP, cập nhật hồ sơ, quản lý sổ địa chỉ giao hàng, hạng thành viên.
+- **Khám phá sản phẩm** — Tìm kiếm, lọc theo danh mục và giá, sắp xếp, xem bộ sưu tập, chọn màu và kích cỡ. Khách đã mua và nhận sản phẩm có thể gửi đánh giá.
+- **Giỏ hàng và thanh toán** — Mua ngay hoặc chọn món trong giỏ, áp dụng giảm giá thành viên và voucher, thanh toán qua COD, chuyển khoản, MoMo hoặc VNPay.
+- **Đơn hàng và hóa đơn** — Xem lịch sử, lọc theo trạng thái, hủy đơn khi trạng thái cho phép. Chi tiết đơn hiển thị thời gian đặt, thời gian giao thành công và hóa đơn đã lập.
+- **Thông tin và hỗ trợ** — Xem tin tức, chiến dịch khuyến mãi, trao đổi với cửa hàng qua mục Liên hệ. Giao diện có tiếng Việt và tiếng Anh.
 
-</details>
+### Quản trị
 
-<p align="right"><a href="#top">⬆️ Về đầu trang</a></p>
+- **Tổng quan và vận hành** — Thống kê, quản lý đơn hàng, khách hàng, nhân viên và tin tức.
+- **Sản phẩm và kho** — Quản lý sản phẩm, bộ sưu tập, biến thể (nhiều ảnh, màu, kích cỡ). Lập phiếu nhập, theo dõi tồn kho và xuất phiếu nhập.
+- **Khuyến mãi và liên hệ** — Tạo voucher theo phần trăm hoặc số tiền cố định, đơn tối thiểu, thời gian áp dụng. Liên kết voucher với chiến dịch và trả lời tin nhắn trong hộp thư của cửa hàng.
+- **Hóa đơn** — Lập hóa đơn cá nhân hoặc công ty và gửi tệp HTML đến email của đơn hàng.
+- **Doanh thu** — Xem theo ngày, tháng, sáu tháng hoặc năm; in kỳ đang xem và xuất Excel.
 
-<a id="vai-tro"></a>
+### Phân quyền và bảo mật
 
-## 👥 Vai trò và phân quyền
+Hệ thống có ba nhóm quyền: **Khách hàng**, **Nhân viên**, **Quản trị viên**. Nhân viên chỉ truy cập các chức năng quản trị được cấp. Các biện pháp đã áp dụng gồm: `AdminAuthFilter` (đọc lại quyền từ DB), `CsrfFilter` cho mọi POST, mã hóa dữ liệu khi hiển thị (chống XSS), đổi mã phiên sau đăng nhập, `state` cho OAuth, giới hạn số lần nhập OTP và quy định mật khẩu mạnh.
 
-| Vai trò | Có thể làm gì |
-| :-: | --- |
-| 🎒 **Học viên** | Tìm kiếm không dấu, lọc theo môn, xem hồ sơ gia sư, quản lý hồ sơ cá nhân, thanh toán học phí |
-| 🎓 **Gia sư** | Đăng ký hồ sơ gia sư, chờ duyệt, chuyển đổi vai trò, báo hoàn thành buổi học |
-| 🛠️ **Quản trị viên** | Duyệt hồ sơ gia sư, quản lý danh mục gia sư/môn dạy, lập bảng chi trả theo tháng |
+---
 
-### 🔄 Vòng đời vai trò
+## 🧰 Công nghệ sử dụng
 
-```mermaid
-stateDiagram-v2
-    direction LR
-    state "🎒 Học viên" as HV
-    state "⏳ Hồ sơ PENDING" as PD
-    state "✅ Đã duyệt" as OK
-    state "🎓 Gia sư" as GS
-
-    [*] --> HV: Đăng ký tài khoản
-    HV --> PD: Gửi đăng ký làm gia sư
-    PD --> OK: Quản trị viên duyệt
-    OK --> GS: Chuyển qua gia sư
-    GS --> HV: Chuyển lại học viên
-```
-
-### 🛡️ Ma trận quyền truy cập dữ liệu
-
-| Hành động | Người dùng (client) | Cơ chế |
-| --- | :-: | --- |
-| Đọc/ghi hồ sơ `users/{UID}` của chính mình | ✅ | Firestore Rules theo UID |
-| Tự nâng cấp vai trò | ⛔ | Rules chặn thay đổi vai trò |
-| Sửa danh mục gia sư/môn dạy từ ứng dụng | ⛔ | Rules chặn; quản trị viên nhập theo [schema](FIRESTORE_SCHEMA.md) |
-| Xem danh sách gia sư trên trang chủ | ✅ | Đọc và lắng nghe thời gian thực |
-
-> [!NOTE]
-> Bảng trên tóm tắt hành vi được mô tả trong tài liệu dự án. Nguồn chính xác và đầy đủ là [`firestore.rules`](firestore.rules).
-
-<p align="right"><a href="#top">⬆️ Về đầu trang</a></p>
-
-<a id="kien-truc"></a>
-
-## 🏗️ Kiến trúc
-
-```mermaid
-flowchart LR
-    subgraph Client["📱 Android App"]
-        UI["🧩 Fragment + XML"]:::ui
-        ST["🧠 AccountState<br/>CatalogState"]:::state
-        VAL["✔️ AccountValidation"]:::val
-        UI --> ST
-        UI --> VAL
-    end
-    ST -->|Auth| FA["🔑 Firebase<br/>Authentication"]:::fb
-    ST -->|Read / Write| FS[("🔥 Cloud<br/>Firestore")]:::fb
-    FS -.->|"🛡️ Rules theo UID"| ST
-    UI -->|Thanh toán| VNP["💳 VNPay TEST<br/>WebView"]:::pay
-    VNP -->|"Phản hồi có chữ ký"| UI
-
-    classDef ui fill:#E8F4FD,stroke:#2E86DE,color:#0B3D66,stroke-width:2px;
-    classDef state fill:#E9F9EF,stroke:#27AE60,color:#0F4D27,stroke-width:2px;
-    classDef val fill:#FDEDEC,stroke:#E74C3C,color:#641E16,stroke-width:2px;
-    classDef fb fill:#FFF8DC,stroke:#F1C40F,color:#5F4B00,stroke-width:2px;
-    classDef pay fill:#FFF4E0,stroke:#F39C12,color:#6B4400,stroke-width:2px;
-```
-
-### 🧰 Công nghệ
-
-<div align="center">
-
-<img src="https://skillicons.dev/icons?i=java,androidstudio,firebase,gradle,nodejs,git,github&perline=7" alt="Tech stack" />
-
-</div>
-
-| Lớp | Công nghệ |
+| Thành phần | Công nghệ và vai trò |
 | --- | --- |
-| 📱 Client | Android (Java), Fragment + XML, minSdk Android 10 |
-| 🔨 Build | Gradle (Kotlin DSL), JDK 21 |
-| 🔑 Xác thực | Firebase Authentication |
-| 🔥 Dữ liệu | Cloud Firestore + Security Rules |
-| 💳 Thanh toán | VNPay TEST |
-| 🧪 Tooling | Firebase Emulator, Node.js scripts |
+| Ứng dụng web | Java 21, Jakarta Servlet 6.0, JSP và JSTL 3.0 |
+| Dữ liệu | MySQL 8.x, JDBC và các lớp DAO |
+| Tích hợp | Google OAuth 2.0, Jakarta Mail, MoMo, VNPay, Apache POI |
+| Build và chạy | Gradle Wrapper, WAR, Apache Tomcat 10.1 |
+| CI/CD | GitHub Actions (build, chuyển tệp qua SSH, migration, triển khai Tomcat) |
+| Kiểm thử | JUnit 5, Jsoup, kiểm thử HTTP và đối chiếu dữ liệu MySQL |
+| Quản lý công việc | Git/GitHub (pull request theo nhánh), Jira, Google Sheets |
 
-### 📁 Cấu trúc repository
+---
 
-```text
-.
-├── 📱 app/                      Mã nguồn ứng dụng Android
-├── ✉️  email-otp-server/         Máy chủ hỗ trợ gửi OTP qua email
-├── 🧪 scripts/                  Kiểm thử Firebase, kiểm tra cấu hình VNPay
-├── 🔏 signing/                  Cấu hình ký ứng dụng
-├── 🗄️  legacy/                   Mã mô phỏng cũ (ngoài source set)
-├── 🛡️  firestore.rules           Security Rules
-├── 📇 firestore.indexes.json    Chỉ mục Firestore
-├── 🔥 firebase.json             Cấu hình Firebase CLI / Emulator
-└── 💳 vnpay.properties.example  Mẫu cấu hình VNPay
-```
+## 🚀 Cài đặt và khởi động
 
-<details>
-<summary><b>🧩 Thành phần mã nguồn chính (bấm để xem)</b></summary>
+**Yêu cầu:** JDK 21, MySQL 8.x, Apache Tomcat 10.1. Có thể chạy từ IntelliJ IDEA Ultimate hoặc build WAR bằng Gradle Wrapper.
 
-<br/>
-
-| File | Trách nhiệm |
-| --- | --- |
-| `MainActivity.java` | Host Fragment, điều hướng, kiểm tra đăng nhập |
-| `ui/home/HomeFragment.java` | Trang chủ (`fragment_home.xml`) |
-| `ui/auth/*.java` | Đăng nhập, đăng ký, quên mật khẩu, OTP |
-| `ui/profile/*.java` | Trang cá nhân, chỉnh sửa hồ sơ |
-| `CatalogState.java` | Lắng nghe danh mục Firestore, nối môn và học phí |
-| `AccountState.java` | Firebase Auth, lưu/tải hồ sơ, xử lý lỗi |
-| `UserProfile.java` | Ánh xạ trường dữ liệu |
-| `AccountValidation.java` | Kiểm tra và chuẩn hóa đầu vào |
-
-Mỗi màn hình có Fragment và XML riêng — xem [SCREEN_STRUCTURE.md](SCREEN_STRUCTURE.md).
-
-</details>
-
-<p align="right"><a href="#top">⬆️ Về đầu trang</a></p>
-
-<a id="du-lieu"></a>
-
-## 🗃️ Mô hình dữ liệu
-
-Cấu trúc dữ liệu là bản **rút gọn** từ `03_Thiet_ke_CSDL_v4.md`, chỉ giữ những gì các màn hình hiện tại cần.
-
-| Nhóm dữ liệu | Mô tả | Ai ghi |
-| --- | --- | --- |
-| `users/{UID}` | Hồ sơ người dùng (thông tin cá nhân, địa chỉ, cấp học, mục tiêu, vai trò); tạo khi đăng ký thành công | Chính người dùng, theo UID |
-| Danh mục gia sư | Thông tin gia sư: giới thiệu, kinh nghiệm, hình thức dạy | Quản trị viên |
-| Môn dạy và học phí | Môn dạy và học phí cho buổi 90 phút, được `CatalogState` nối với gia sư | Quản trị viên |
-| Hồ sơ đăng ký gia sư | Trạng thái `PENDING` chờ duyệt | Người dùng gửi, quản trị viên duyệt |
-| Giao dịch `sandbox_*` | Giao dịch nhận từ cổng VNPay TEST, tách khỏi sổ tiền thật | Luồng thanh toán TEST |
-
-> [!TIP]
-> Tên collection và danh sách trường chính thức nằm trong [FIRESTORE_SCHEMA.md](FIRESTORE_SCHEMA.md). Gia sư và môn dạy **phải** được nhập đúng schema thì trang chủ mới hiển thị.
-
-<p align="right"><a href="#top">⬆️ Về đầu trang</a></p>
-
-<img src="https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png" width="100%" alt="divider"/>
-
-<a id="bat-dau"></a>
-
-## 🚀 Bắt đầu nhanh
-
-### 📋 Yêu cầu
-
-| Công cụ | Phiên bản |
-| --- | --- |
-| 🤖 Android Studio | Bản ổn định mới |
-| ☕ JDK | 21 |
-| 📦 Android SDK | Theo cấu hình dự án |
-| 📲 Thiết bị / máy ảo | Android 10 trở lên |
-| 🟢 Node.js | Dùng cho script kiểm thử |
-
-### ⬇️ Cài đặt
+### 1. Tải dự án
 
 ```bash
-git clone https://github.com/pvhNam/TMDT_CK.git
-cd TMDT_CK
+git clone https://github.com/pvhNam/nt-fashion-ecommerce-testing.git
+cd nt-fashion-ecommerce-testing
 ```
 
-1. Mở thư mục bằng Android Studio và đợi Gradle sync.
-2. Hoàn tất [cấu hình Firebase](#firebase).
-3. Sao chép `vnpay.properties.example` thành `vnpay.properties`, điền thông tin TEST ([xem VNPay](#vnpay)).
-4. Chọn thiết bị và nhấn **Run** ▶️.
+### 2. Chuẩn bị cơ sở dữ liệu
 
-### 🔨 Build bằng dòng lệnh
+Tạo database `ltweb` với bộ ký tự `utf8mb4`, sau đó chạy các tệp SQL trong [`migrations`](migrations) theo thứ tự tên tệp, từ `001_init.sql` đến `006_voucher_start_date.sql` (có hai tệp cùng tiền tố `004` và `005`, chạy cả hai). Các bảng hóa đơn, chiến dịch và liên hệ (`order_invoices`, `promotion_campaigns`, `contact_threads`, `contact_messages`) được ứng dụng tự tạo khi khởi động thông qua `DatabaseUpgradeListener`.
 
-```powershell
-.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
-```
+Trong cấu hình chạy Tomcat, đặt các biến môi trường:
 
-📦 Đầu ra: `app/build/outputs/apk/debug/app-debug.apk`
+| Biến | Ví dụ |
+| --- | --- |
+| `DB_URL` | `jdbc:mysql://localhost:3306/ltweb` |
+| `DB_USER` | `root` |
+| `DB_PASSWORD` | *(mật khẩu MySQL của bạn)* |
 
-### ✅ Checklist thiết lập lần đầu
+Với database demo mới: đăng ký một tài khoản thử, đặt `is_admin = 1` cho đúng tài khoản đó trong bảng `users`, rồi đăng nhập lại. Thêm sản phẩm và nhập tồn kho trước khi thử luồng đặt hàng.
 
-- [ ] Cài JDK 21 và Android SDK, Gradle sync thành công
-- [ ] Bật **Email/Password** trên Firebase Console
-- [ ] **Publish Firestore Rules** từ `firestore.rules`
-- [ ] Có dữ liệu gia sư/môn dạy theo schema (nếu muốn thấy danh sách ở trang chủ)
-- [ ] Có `vnpay.properties` với thông tin TEST
-- [ ] `node scripts/check-vnpay-config.mjs` chạy không báo lỗi
-- [ ] Build debug thành công và cài lên thiết bị Android 10+
+### 3. Chạy trên cổng 8080
 
-<p align="right"><a href="#top">⬆️ Về đầu trang</a></p>
+Trong IntelliJ, vào **Run → Edit Configurations → Tomcat Server → Local**, chọn Tomcat 10.1 và thêm artifact **WAR exploded** trong tab **Deployment**. Đặt **Application context** thành `/DOANWEB_war_exploded` rồi bấm **Run**.
 
-<a id="cau-hinh"></a>
+| Trang | Địa chỉ |
+| --- | --- |
+| Cửa hàng | [Trang chủ](http://localhost:8080/DOANWEB_war_exploded/home) |
+| Tài khoản | [Đăng nhập](http://localhost:8080/DOANWEB_war_exploded/login) |
+| Quản trị | [Admin](http://localhost:8080/DOANWEB_war_exploded/admin) |
 
-## ⚙️ Cấu hình môi trường
+Nếu đã có cấu hình Tomcat với context riêng, hãy thay `/DOANWEB_war_exploded` trong URL bằng context hiện tại.
 
-<a id="firebase"></a>
-
-### 🔥 Firebase
-
-**Project:** `tmdt-3e274`
-
-- [ ] Bật **Email/Password** trong Authentication
-- [ ] **Publish Firestore Rules** từ `firestore.rules`
-- [ ] Nhập danh mục gia sư và môn dạy theo [schema](FIRESTORE_SCHEMA.md)
-
-> [!WARNING]
-> `google-services.json` chỉ cấu hình ứng dụng. File này **không** đồng nghĩa rules đã được publish hoặc phương thức đăng nhập đã được bật trên Console.
-
-Hồ sơ `users/{UID}` được tạo khi đăng ký thành công. Chi tiết: [FIREBASE_SETUP.md](FIREBASE_SETUP.md).
-
-<a id="vnpay"></a>
-
-### 💳 VNPay TEST
-
-Tạo `vnpay.properties` ở thư mục gốc (cùng cấp `gradlew.bat`):
-
-```properties
-VNPAY_TMN_CODE=MA_WEBSITE_TEST
-VNPAY_HASH_SECRET=KHOA_CHECKSUM_TEST
-VNPAY_RETURN_URL=https://tmdt.example/vnpay/return
-```
-
-| Khóa | Ý nghĩa | Ghi chú |
-| --- | --- | --- |
-| `VNPAY_TMN_CODE` | Mã website/terminal do VNPay cấp cho môi trường TEST | Thiếu khóa này, build debug sẽ báo rõ trường cần điền |
-| `VNPAY_HASH_SECRET` | Khóa checksum dùng ký và xác thực phản hồi | **Bí mật**, không commit |
-| `VNPAY_RETURN_URL` | Địa chỉ trả về sau thanh toán | WebView bắt ngay trong app, website không cần hoạt động |
-
-Kiểm tra cấu hình (không in secret):
+**Triển khai thủ công bằng WAR:**
 
 ```bash
-node scripts/check-vnpay-config.mjs
-.\gradlew.bat :app:checkVnpayConfig :app:assembleDebug
+# Windows
+.\gradlew.bat war
+
+# Linux / macOS
+./gradlew war
 ```
 
-| | Nguyên tắc | Nội dung |
-| :-: | --- | --- |
-| 🔗 | Return URL | WebView bắt trực tiếp trong app, không cần website hoạt động ở địa chỉ này |
-| 🖥️ | Máy chủ | Luồng TEST trực tiếp **không** cần `payment-server`, Firebase Admin JSON hay `PAYMENT_API_BASE_URL` |
-| 🔄 | Thay đổi cấu hình | Cần build và cài lại ứng dụng |
-| 🧾 | Dữ liệu giao dịch | Collection `sandbox_` lưu giao dịch từ cổng TEST, tách khỏi sổ tiền thật |
-| 📦 | Bản release | Không chứa secret TEST, tắt nhánh ký trực tiếp trong app |
+Chép tệp WAR trong `build/libs/` vào thư mục `webapps/` của Tomcat.
 
-> [!CAUTION]
-> `vnpay.properties` chứa khóa bí mật và đã được Git bỏ qua. **Tuyệt đối không commit** file này.
+### 4. Bật các tích hợp khi cần
 
-Chi tiết: [PAYMENT_SETUP.md](PAYMENT_SETUP.md).
-
-<p align="right"><a href="#top">⬆️ Về đầu trang</a></p>
-
-<a id="phat-trien"></a>
-
-## 🤝 Quy trình phát triển
-
-> [!IMPORTANT]
-> Các quy ước dưới đây là chuẩn làm việc **đề xuất** cho nhóm; điều chỉnh theo thực tế trước khi áp dụng.
-
-### 🌿 Nhánh
-
-```mermaid
-gitGraph
-    commit id: "main ổn định"
-    branch feature/ten-ngan
-    checkout feature/ten-ngan
-    commit id: "feat: tính năng mới"
-    commit id: "test: bổ sung kiểm thử"
-    checkout main
-    branch fix/ten-ngan
-    checkout fix/ten-ngan
-    commit id: "fix: sửa lỗi"
-    checkout main
-    merge feature/ten-ngan id: "PR + review"
-    merge fix/ten-ngan id: "PR + review "
-```
-
-| Nhánh | Mục đích |
+| Tích hợp | Cấu hình cho Tomcat |
 | --- | --- |
-| 🟢 `main` | Luôn ổn định, có thể build và chạy |
-| ✨ `feature/<tên-ngắn>` | Phát triển tính năng mới |
-| 🐞 `fix/<tên-ngắn>` | Sửa lỗi |
-| 📝 `docs/<tên-ngắn>` | Cập nhật tài liệu |
+| Email OTP, thông báo đơn và hóa đơn | `SMTP_USERNAME`, `SMTP_PASSWORD` (Gmail dùng mật khẩu ứng dụng). Tùy chọn: `SMTP_HOST`, `SMTP_PORT`, `SMTP_FROM`. |
+| Thông báo đơn qua SMS | `ORDER_SMS_WEBHOOK`, tùy chọn `ORDER_SMS_WEBHOOK_TOKEN` theo dịch vụ nhận webhook. |
+| Đăng nhập Google | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`; redirect URI trỏ đúng `/google-callback`. |
+| MoMo sandbox | `MOMO_PARTNER_CODE`, `MOMO_ACCESS_KEY`, `MOMO_SECRET_KEY`, `MOMO_ENDPOINT`. Kết quả trả về tại `/momo-callback`. |
+| VNPay sandbox | `VNPAY_TMN_CODE`, `VNPAY_HASH_SECRET`, `VNPAY_PAYMENT_URL`, `VNPAY_RETURN_URL`. Khách quay lại `/vnpay-return`, thông báo từ cổng thanh toán đi qua `/vnpay-ipn`. |
+| Xuất Excel và in | Apache POI tạo tệp `.xlsx` cho báo cáo và phiếu nhập. Trang doanh thu dùng hộp thoại in của trình duyệt. |
+| Triển khai tự động | [Workflow GitHub Actions](.github/workflows/deploy.yml) chạy khi push lên `main`. |
 
-### 📝 Commit
+> 🔒 Không đưa mật khẩu và khóa bí mật vào mã nguồn. Hãy giữ chúng trong cấu hình môi trường và khởi động lại Tomcat sau khi thay đổi.
 
-Theo [Conventional Commits](https://www.conventionalcommits.org/):
+---
 
-| Loại | Dùng khi |
+## 🧭 Hướng dẫn sử dụng
+
+### Đặt hàng với tài khoản khách
+
+1. Vào **Cửa hàng**, mở sản phẩm, chọn màu và kích cỡ rồi bấm **Thêm vào giỏ** hoặc **Mua ngay**.
+2. Tại **Giỏ hàng**, chọn sản phẩm cần mua rồi mở trang thanh toán. Kiểm tra số lượng, địa chỉ giao hàng và tổng tiền sau ưu đãi, chọn phương thức thanh toán và xác nhận. Có thể chọn **COD** khi demo trên máy local.
+3. Mở **Lịch sử đơn hàng → Xem chi tiết** để theo dõi trạng thái. Khi cửa hàng lập hóa đơn, mục **Xem hóa đơn** xuất hiện trong chi tiết đơn.
+4. Muốn hỏi về đơn hoặc sản phẩm, đăng nhập rồi mở **Liên hệ** để gửi tin nhắn và xem phản hồi.
+
+### Xử lý đơn với tài khoản quản trị
+
+| Công việc | Thao tác |
 | --- | --- |
-| `feat` | Thêm tính năng mới |
-| `fix` | Sửa lỗi |
-| `docs` | Chỉ thay đổi tài liệu |
-| `refactor` | Tái cấu trúc, không đổi hành vi |
-| `test` | Thêm hoặc sửa kiểm thử |
-| `chore` | Việc vặt: build, cấu hình, phụ thuộc |
+| Chuẩn bị hàng bán | **Quản lý Sản phẩm** → thêm sản phẩm và biến thể → **Đặt hàng nhập kho** để nhập số lượng. |
+| Xử lý giao hàng | **Quản lý Đơn hàng** → chọn đơn → cập nhật theo tiến độ. Khi bấm **Giao thành công**, hệ thống ghi thời gian nhận hàng. |
+| Gửi hóa đơn | **Hóa đơn đơn hàng** → chọn đơn → chọn **Cá nhân** hoặc **Công ty** → điền thông tin người mua → **Gửi email**. |
+| Tạo ưu đãi | **Chiến dịch khuyến mãi** → nhập nội dung, thời gian chạy và voucher liên kết nếu có. |
+| Phản hồi khách | **Hộp thư liên hệ** → mở cuộc trao đổi → gửi phản hồi. |
+| In báo cáo theo ngày | **Báo cáo doanh thu** → chọn kỳ **Ngày** và ngày muốn xem → **In báo cáo**. Có thể lưu PDF từ hộp thoại in hoặc xuất Excel từ trang báo cáo. |
+
+---
+
+## 🏗️ Kiến trúc và cấu trúc dự án
+
+Ứng dụng theo mô hình **MVC**: JSP/JSTL đảm nhận View, Servlet là Controller, các lớp `service` chứa nghiệp vụ (giá, hạng thành viên, thanh toán, thông báo, hóa đơn), `dao` truy cập MySQL qua JDBC, `filter` xử lý phân quyền và CSRF.
 
 ```text
-feat(auth): thêm kiểm tra mật khẩu xác nhận
-fix(home): sửa lọc theo môn khi không dấu
-docs(readme): cập nhật hướng dẫn cấu hình VNPay
+nt-fashion-ecommerce-testing/
+├── .github/workflows/     Workflow CI/CD triển khai lên Tomcat
+├── migrations/            Khởi tạo và nâng cấp MySQL (001–006)
+├── src/main/java/
+│   ├── controller/        admin/ và user/ — nhận yêu cầu, điều hướng
+│   ├── service/           Giá, hạng thành viên, MoMo, VNPay, email, SMS, hóa đơn
+│   ├── dao/               Truy cập dữ liệu: User, Product, Order, Cart, Voucher...
+│   ├── model/             Các đối tượng nghiệp vụ
+│   ├── filter/            AdminAuthFilter, CsrfFilter, OrderCartBadgeFilter...
+│   ├── util/              I18n, InputValidator, PasswordPolicy, EmailUtil...
+│   └── resources/         messages_vi / messages_en
+├── src/main/webapp/       JSP, CSS, JavaScript và tài nguyên giao diện
+├── src/test/java/admin/   Kiểm thử tích hợp và robustness cho khu vực Admin
+├── build.gradle           Cấu hình Gradle (Java 21, JUnit 5, Jsoup)
+└── gradlew, gradlew.bat   Gradle Wrapper
 ```
 
-### 🔀 Pull Request
+Các nhóm bảng chính: `users` và `addresses` (tài khoản), `product` và `product_variants` (sản phẩm), `cart`, `orders` và `order_details` (giao dịch), cùng `order_invoices`, `promotion_campaigns`, `contact_threads` và `contact_messages` (hóa đơn và hỗ trợ khách hàng).
 
-1. Tạo nhánh từ `main`, giữ thay đổi nhỏ và tập trung một mục tiêu.
-2. Chạy `:app:testDebugUnitTest` và `:app:lintDebug` trước khi mở PR.
-3. Mô tả rõ thay đổi, lý do, cách kiểm tra; đính kèm ảnh chụp màn hình nếu đổi giao diện.
-4. Cần ít nhất một thành viên review và chấp thuận trước khi merge.
-5. Thay đổi `firestore.rules` phải kèm kiểm thử trong `scripts/test-firebase.mjs`.
+---
 
-### ✔️ Definition of Done
+## 🧪 Kiểm thử và đảm bảo chất lượng
 
-- [ ] Build debug thành công, không có cảnh báo lint mới
-- [ ] Unit test liên quan đã thêm hoặc cập nhật và đều qua
-- [ ] Đã kiểm tra thủ công trên thiết bị hoặc máy ảo Android 10+
-- [ ] Thay đổi Rules đã được kiểm thử trên Emulator
-- [ ] Không có secret, khóa ký hoặc dữ liệu thật trong commit
-- [ ] Tài liệu liên quan đã được cập nhật
-- [ ] Đã được ít nhất một người review
+Hồ sơ của nhóm bao phủ ba phạm vi: nghiệp vụ phía khách, nghiệp vụ quản trị và luồng tích hợp giữa các phân hệ. Test case và lỗi được ghi trong bảng chung, công việc theo dõi trên Jira, kết quả kiểm tra lại có kèm bằng chứng.
 
-### 📐 Quy ước mã nguồn
+[Google Sheets của nhóm](https://docs.google.com/spreadsheets/d/1KOZKqI4D8PwDAtMPZfc0OAj8W1Nqzka6JrrK2vpuHic/edit?gid=0#gid=0) · [Jira KAN](https://kiemthuwebthoitrang.atlassian.net/jira/software/projects/KAN/boards/2)
 
-- Mỗi màn hình một Fragment và một file XML riêng.
-- Kiểm tra và chuẩn hóa đầu vào đặt trong `AccountValidation`, không rải trong Fragment.
-- Truy cập dữ liệu và trạng thái tập trung ở lớp `*State`; Fragment chỉ xử lý hiển thị.
-- Không thêm dữ liệu giả; trạng thái rỗng phải hiển thị đúng là rỗng.
+| Phạm vi | Người phụ trách | Nguồn đối chiếu |
+| --- | --- | --- |
+| Khách hàng | Ngô Quang Khánh | Nhánh `TEST/Execution-Customer`, các bản kiểm tra lại trong `FIX/RE-TESTING`. |
+| Quản trị | Nguyễn Quang Thành | Tab **Thành - Test cases admin** trong Google Sheets và [mã kiểm thử Admin](src/test/java/admin). |
+| Tích hợp và hồi quy | Phạm Văn Hoài Nam | Hồ sơ kiểm thử W7–W10, smoke test môi trường (`TEST/Smoke-test-moi-truong`) và kết quả kiểm tra lại sau khi sửa. |
 
-<details>
-<summary><b>📝 Mẫu Pull Request đề xuất (bấm để xem)</b></summary>
+**Chạy kiểm thử tự động:**
 
-<br/>
-
-Lưu thành `.github/pull_request_template.md`:
-
-```markdown
-## Mô tả
-<!-- Thay đổi gì và vì sao? -->
-
-## Loại thay đổi
-- [ ] feat — tính năng mới
-- [ ] fix — sửa lỗi
-- [ ] docs — tài liệu
-- [ ] refactor / test / chore
-
-## Cách kiểm tra
-<!-- Các bước để reviewer tự kiểm tra lại -->
-
-## Ảnh chụp màn hình
-<!-- Nếu có thay đổi giao diện -->
-
-## Checklist
-- [ ] Đã chạy `:app:testDebugUnitTest` và `:app:lintDebug`
-- [ ] Không commit secret (`vnpay.properties`, khóa ký, ...)
-- [ ] Nếu đổi `firestore.rules`: đã kiểm thử trên Emulator
-- [ ] Đã cập nhật tài liệu liên quan
+```bash
+./gradlew adminTest              # kiểm thử chức năng Admin
+./gradlew adminRobustnessTest    # kiểm thử độ bền với dữ liệu đầu vào bất thường
 ```
 
-</details>
+Hai task này dùng Tomcat và database QA riêng. Báo cáo Gradle nằm trong `build/reports/tests/`.
 
-<details>
-<summary><b>⚙️ Ví dụ CI với GitHub Actions (bấm để xem)</b></summary>
+---
 
-<br/>
+## 🔀 Quy trình làm việc nhóm
 
-Lưu thành `.github/workflows/android-ci.yml`. Đây là **ví dụ tham khảo**, cần điều chỉnh theo thực tế repository.
+- **Nhánh `main`** là nhánh ổn định và là nhánh kích hoạt triển khai tự động.
+- Mỗi công việc làm trên **nhánh riêng** đặt tên theo loại: `FEAT/…` (tính năng), `FIX/…` (sửa lỗi), `TEST/…` (kiểm thử), `ADD/…`.
+- Gộp vào `main` qua **Pull Request**, do nhóm trưởng xem xét và gộp.
+- Commit đặt theo tiền tố `[ADD]`, `[FIX]`, `[refactor]`, `[build]`; commit sửa lỗi kiểm thử ghi kèm mã lỗi (ví dụ `ST-16`, `BUG-ADM-07`) để truy vết về bảng test case.
 
-```yaml
-name: Android CI
+---
 
-on:
-  pull_request:
-  push:
-    branches: [main]
+## 📌 Mức độ hoàn thành và hạn chế
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 21
-
-      - uses: gradle/actions/setup-gradle@v4
-
-      # Build debug tự kiểm tra cấu hình VNPay nên CI cần một file cấu hình.
-      # Chỉ dùng giá trị mẫu, KHÔNG đưa secret thật vào repository.
-      - name: Tạo vnpay.properties cho CI
-        run: cp vnpay.properties.example vnpay.properties
-
-      - run: chmod +x gradlew
-      - run: ./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
-```
-
-> Nếu `google-services.json` không nằm trong repository, cần cung cấp qua GitHub Secrets trước bước build.
-
-</details>
-
-<p align="right"><a href="#top">⬆️ Về đầu trang</a></p>
-
-<a id="kiem-thu"></a>
-
-## 🧪 Kiểm thử
-
-| | Loại | Lệnh |
-| :-: | --- | --- |
-| ✅ | Unit test | `.\gradlew.bat :app:testDebugUnitTest` |
-| 🔍 | Lint | `.\gradlew.bat :app:lintDebug` |
-| 🛡️ | Auth và Rules | Firebase Emulator + `scripts/test-firebase.mjs` |
-| 💳 | Cấu hình VNPay | `node scripts/check-vnpay-config.mjs` |
-
-| Phạm vi | Có kiểm thử tự động | Cần xác nhận riêng |
-| --- | :-: | :-: |
-| Kiểm tra và chuẩn hóa đầu vào | ✅ | |
-| Đăng ký/đăng nhập và Rules (Emulator) | ✅ | |
-| OTP/SMS thật | | ✅ Cấu hình Console |
-| Email thật (quên mật khẩu) | | ✅ Cấu hình Console |
-| Thanh toán VNPay | | ✅ Merchant TEST được duyệt |
-
-> [!TIP]
-> Script kiểm thử chỉ dùng localhost và **không** ghi dữ liệu lên Firebase thật. Lệnh chạy Emulator: [FIREBASE_SETUP.md](FIREBASE_SETUP.md).
-
-<a id="phat-hanh"></a>
-
-## 📦 Phát hành
-
-> [!IMPORTANT]
-> Quy trình dưới đây là **đề xuất**; điều chỉnh theo cách nhóm đang phát hành.
-
-```mermaid
-flowchart LR
-    A["🧪 Chạy kiểm thử"]:::s1 --> B["🔖 Nâng version"]:::s2
-    B --> C["📦 Build release"]:::s3
-    C --> D["🔏 Ký ứng dụng"]:::s4
-    D --> E["🏷️ Gắn tag vX.Y.Z"]:::s5
-    E --> F["📝 Ghi chú phát hành"]:::s6
-
-    classDef s1 fill:#E8F4FD,stroke:#2E86DE,color:#0B3D66,stroke-width:2px;
-    classDef s2 fill:#E9F9EF,stroke:#27AE60,color:#0F4D27,stroke-width:2px;
-    classDef s3 fill:#FFF8DC,stroke:#F1C40F,color:#5F4B00,stroke-width:2px;
-    classDef s4 fill:#FDEDEC,stroke:#E74C3C,color:#641E16,stroke-width:2px;
-    classDef s5 fill:#F3E8FD,stroke:#8E44AD,color:#3F1659,stroke-width:2px;
-    classDef s6 fill:#FFF4E0,stroke:#F39C12,color:#6B4400,stroke-width:2px;
-```
-
-| Bước | Việc cần làm |
+| Hạng mục | Trạng thái và phạm vi xác nhận |
 | --- | --- |
-| 🧪 Kiểm thử | Chạy unit test, lint và kiểm thử Rules trên Emulator |
-| 🔖 Version | Cập nhật `versionName`/`versionCode`, theo [Semantic Versioning](https://semver.org/lang/vi/) |
-| 📦 Build release | Bản release **không** chứa secret TEST và tắt nhánh ký trực tiếp của VNPay trong app |
-| 🔏 Ký | Dùng cấu hình trong `signing/`; không commit keystore hoặc mật khẩu |
-| 🏷️ Tag | Gắn tag dạng `vX.Y.Z` trên `main` |
-| 📝 Ghi chú | Tổng hợp thay đổi theo Conventional Commits trong mục Releases |
+| Cửa hàng và quản trị | Đã triển khai các chức năng chính. Có thể dựng trên máy local và demo luồng: chọn sản phẩm → đặt COD → quản trị xử lý đơn → giao thành công. |
+| Báo cáo và hóa đơn | Đã có in báo cáo theo kỳ, xuất Excel, lập hóa đơn cá nhân hoặc công ty và gửi email. Luồng gửi Gmail local đã xác nhận với cấu hình SMTP của máy demo. |
+| Kiểm thử | Có test case phía khách và quản trị, mã kiểm thử tự động cho Admin và bằng chứng kiểm tra lại các lỗi tích hợp. Kết quả cần đọc theo từng lượt chạy và phạm vi ghi trong hồ sơ. |
+| Tích hợp bên ngoài | Google OAuth, MoMo/VNPay, SMTP và SMS qua webhook cần cấu hình theo từng môi trường. Luồng COD là kịch bản demo local. Kết quả sandbox, gửi SMS thực tế và triển khai trên máy chủ cần xác nhận riêng. |
 
-APK debug nằm ở `app/build/outputs/apk/debug/app-debug.apk`. Khi xuất bản TEST, tệp có thể được đặt tên dạng `build/outputs/TMDT-<version>-VNPay-TEST.apk` (xem [PAYMENT_SETUP.md](PAYMENT_SETUP.md)).
+**Hướng phát triển tiếp theo:** hoàn thiện tích hợp VNPay, mở rộng kiểm thử tự động sang phía khách hàng, bổ sung kiểm thử hiệu năng và hoàn thiện tính năng chiến dịch khuyến mãi, hộp thư liên hệ.
 
-<p align="right"><a href="#top">⬆️ Về đầu trang</a></p>
-
-<a id="bao-mat"></a>
-
-## 🔐 Bảo mật
-
-| | Nguyên tắc | Chi tiết |
-| :-: | --- | --- |
-| 🔒 | Quản lý secret | Không commit `vnpay.properties`, khóa ký ứng dụng hoặc file chứa secret — đã nằm trong `.gitignore` |
-| 📤 | Rules phải được Publish | Rules trong repository chỉ có hiệu lực sau khi Publish trên Console |
-| 🛡️ | Phân quyền theo UID | Bảo vệ hồ sơ theo UID, chặn nâng vai trò, chặn client sửa danh mục gia sư |
-| 💳 | Xác thực thanh toán | Chỉ ghi nhận thành công khi phản hồi VNPay có chữ ký hợp lệ |
-| 🧪 | Tách dữ liệu thử | Giao dịch TEST nằm ở collection `sandbox_`, tách khỏi sổ tiền thật |
-| 📦 | Bản release | Không chứa secret TEST |
-
-### 📮 Báo cáo lỗ hổng
-
-Nếu phát hiện lỗ hổng bảo mật, vui lòng **báo riêng** cho chủ repository ([@pvhNam](https://github.com/pvhNam)) thay vì mở issue công khai. Nêu rõ các bước tái hiện và mức độ ảnh hưởng để được xử lý nhanh nhất.
-
-<a id="gioi-han"></a>
-
-## ⚠️ Giới hạn đã biết
-
-| Hạng mục | Hiện trạng |
-| --- | --- |
-| 📅 Lịch học | Mới có màn hình chờ, chưa kết nối nghiệp vụ |
-| 💬 Tin nhắn | Mới có màn hình chờ, chưa kết nối nghiệp vụ |
-| 💳 Thanh toán | Mới dùng VNPay **TEST**; thanh toán thật cần luồng backend/IPN riêng (`payment-server`, xem `VNPAY_SETUP.md`) |
-| 📱 OTP/SMS | Chức năng bổ sung; cần cấu hình Console và xác nhận riêng |
-| 🛠️ Quản trị | Duyệt hồ sơ gia sư và nhập danh mục thực hiện bên ngoài ứng dụng |
-| 🗄️ `legacy/` | Mã mô phỏng cũ, không thuộc build |
-
-<a id="su-co"></a>
-
-## 🩺 Xử lý sự cố
-
-<details>
-<summary><b>🔑 Không đăng nhập/đăng ký được</b></summary>
-
-<br/>
-
-**Nguyên nhân:** chưa bật Email/Password trên Console.
-**Cách xử lý:** Firebase Console → Authentication → bật Email/Password.
-
-</details>
-
-<details>
-<summary><b>🛡️ Báo thiếu quyền khi đọc/ghi dữ liệu</b></summary>
-
-<br/>
-
-**Nguyên nhân:** Rules chưa được Publish.
-**Cách xử lý:** Publish `firestore.rules` lên Console.
-
-</details>
-
-<details>
-<summary><b>🏠 Trang chủ trống</b></summary>
-
-<br/>
-
-**Nguyên nhân:** database chưa có gia sư/môn dạy (ứng dụng không hiển thị dữ liệu giả).
-**Cách xử lý:** nhập dữ liệu theo [schema](FIRESTORE_SCHEMA.md).
-
-</details>
-
-<details>
-<summary><b>⚙️ Build báo thiếu cấu hình VNPay</b></summary>
-
-<br/>
-
-**Nguyên nhân:** chưa có `vnpay.properties`.
-**Cách xử lý:** sao chép từ `vnpay.properties.example` và điền thông tin TEST, rồi chạy `node scripts/check-vnpay-config.mjs`.
-
-</details>
-
-<details>
-<summary><b>💳 VNPay trả mã 71 — terminal not approved</b></summary>
-
-<br/>
-
-**Nguyên nhân:** merchant TEST chưa được VNPay duyệt.
-**Cách xử lý:** liên hệ VNPay kích hoạt. Không tự đánh dấu đơn thành công.
-
-</details>
-
-<details>
-<summary><b>🔄 Đổi cấu hình VNPay nhưng không có hiệu lực</b></summary>
-
-<br/>
-
-**Nguyên nhân:** ứng dụng chưa được build lại.
-**Cách xử lý:** build và cài lại ứng dụng.
-
-</details>
-
-<a id="faq"></a>
-
-## ❓ Câu hỏi thường gặp
-
-<details>
-<summary><b>Ứng dụng có chạy được khi database chưa có gia sư không?</b></summary>
-
-<br/>
-
-Có. Trang chủ sẽ hiển thị trạng thái trống; ứng dụng không chèn danh sách giả.
-
-</details>
-
-<details>
-<summary><b>Tôi đã có <code>google-services.json</code> nhưng vẫn không đăng nhập được?</b></summary>
-
-<br/>
-
-File này chỉ cấu hình ứng dụng. Cần bật **Email/Password** và **Publish Rules** trên Firebase Console.
-
-</details>
-
-<details>
-<summary><b>Thanh toán trong ứng dụng có phải thanh toán thật không?</b></summary>
-
-<br/>
-
-Không. Hiện dùng **VNPay TEST**. Thanh toán thật cần luồng backend/IPN riêng, được mô tả trong `VNPAY_SETUP.md`.
-
-</details>
-
-<details>
-<summary><b>Chạy thanh toán TEST có cần dựng máy chủ không?</b></summary>
-
-<br/>
-
-Không. Luồng TEST trực tiếp trong WebView không cần `payment-server`, Firebase Admin JSON hay `PAYMENT_API_BASE_URL`.
-
-</details>
-
-<details>
-<summary><b>Clone sang máy khác cần chuẩn bị gì?</b></summary>
-
-<br/>
-
-Cài JDK 21 và Android SDK, sao chép `vnpay.properties.example` thành `vnpay.properties` rồi điền thông tin TEST. File `vnpay.properties` không nằm trong Git nên không đi theo khi clone.
-
-</details>
-
-<details>
-<summary><b>Lịch học và Tin nhắn dùng được chưa?</b></summary>
-
-<br/>
-
-Chưa. Hai mục này mới có màn hình chờ theo Figma, chưa kết nối nghiệp vụ.
-
-</details>
-
-<details>
-<summary><b>Xác thực điện thoại có bắt buộc không?</b></summary>
-
-<br/>
-
-Không. Đây là chức năng bổ sung, tùy chọn.
-
-</details>
-
-<a id="thuat-ngu"></a>
-
-## 📖 Thuật ngữ
-
-| Thuật ngữ | Giải thích |
-| --- | --- |
-| **UID** | Mã định danh duy nhất của người dùng trong Firebase Authentication, dùng làm khóa hồ sơ `users/{UID}` |
-| **Security Rules** | Quy tắc phân quyền phía máy chủ của Firestore (`firestore.rules`) |
-| **Emulator** | Bộ giả lập Firebase chạy trên máy cục bộ, dùng để kiểm thử mà không đụng tới dữ liệu thật |
-| **PENDING** | Trạng thái hồ sơ đăng ký gia sư đang chờ quản trị viên duyệt |
-| **WebView** | Thành phần hiển thị trang web bên trong ứng dụng, dùng để mở cổng VNPay |
-| **`sandbox_`** | Tiền tố collection lưu giao dịch của cổng VNPay TEST |
-| **TMN Code** | Mã website/terminal VNPay cấp cho merchant |
-| **Hash Secret** | Khóa checksum VNPay dùng để ký và xác thực dữ liệu |
-| **IPN** | Instant Payment Notification — thông báo kết quả thanh toán từ VNPay tới máy chủ, dùng cho luồng thanh toán thật |
-
-<p align="right"><a href="#top">⬆️ Về đầu trang</a></p>
-
-<a id="lo-trinh"></a>
-
-## 🗺️ Lộ trình
-
-```mermaid
-timeline
-    title Tiến độ phát triển TMDT
-    section Đã hoàn tất
-        Nền tảng : Trang chủ : Đăng nhập / đăng ký : Hồ sơ cá nhân
-        Nghiệp vụ gia sư : Đăng ký làm gia sư : Chuyển đổi vai trò
-        Thanh toán : VNPay TEST
-    section Tiếp theo
-        Mở rộng : Lịch học : Tin nhắn
-```
-
-- [x] 🏠 Trang chủ, đăng nhập, đăng ký, hồ sơ cá nhân
-- [x] 🎓 Đăng ký làm gia sư và chuyển đổi vai trò
-- [x] 💳 Thanh toán VNPay TEST
-- [ ] 📅 Nghiệp vụ **Lịch học**
-- [ ] 💬 Nghiệp vụ **Tin nhắn**
-- [ ] 💳 Thanh toán thật qua backend/IPN *(chưa lên kế hoạch cụ thể)*
-
-<a id="tai-lieu"></a>
-
-## 📚 Tài liệu
-
-| | Tài liệu | Nội dung |
-| :-: | --- | --- |
-| 🔥 | [FIREBASE_SETUP.md](FIREBASE_SETUP.md) | Cấu hình Firebase và Emulator |
-| 🗃️ | [FIRESTORE_SCHEMA.md](FIRESTORE_SCHEMA.md) | Schema Firestore rút gọn |
-| 🎓 | [TUTOR_REGISTRATION.md](TUTOR_REGISTRATION.md) | Luồng đăng ký làm gia sư |
-| 🎨 | [FIGMA_MENU.md](FIGMA_MENU.md) | Menu dưới theo Figma |
-| 🧩 | [SCREEN_STRUCTURE.md](SCREEN_STRUCTURE.md) | Cấu trúc màn hình và Fragment |
-| 💳 | [PAYMENT_SETUP.md](PAYMENT_SETUP.md) | Cấu hình thanh toán VNPay TEST |
-
-<a id="giay-phep"></a>
-
-## 📜 Giấy phép
-
-Repository **chưa khai báo giấy phép**. Khi chưa có file `LICENSE`, mặc định mọi quyền được bảo lưu cho tác giả và người khác không có quyền sử dụng lại mã nguồn.
-
-Nếu muốn cho phép sử dụng lại, hãy chọn một giấy phép (ví dụ MIT hoặc Apache-2.0) và thêm file `LICENSE` ở thư mục gốc, sau đó cập nhật mục này.
-
-<a id="lien-he"></a>
-
-## 💬 Đóng góp và liên hệ
-
-Mọi đóng góp đều được hoan nghênh! Quy trình gợi ý:
-
-1. 🍴 Fork repository hoặc tạo nhánh từ `main`.
-2. 🌿 Tạo nhánh `feature/...` hoặc `fix/...`.
-3. 💻 Phát triển theo [quy ước mã nguồn](#phat-trien) và chạy kiểm thử.
-4. 🔀 Mở Pull Request với mô tả rõ ràng.
-5. 👀 Chờ review và phản hồi.
-
-Dùng [Issues](https://github.com/pvhNam/TMDT_CK/issues) để báo lỗi hoặc đề xuất tính năng; khi báo lỗi, hãy kèm phiên bản Android, các bước tái hiện, kết quả mong đợi và kết quả thực tế.
+---
 
 <div align="center">
 
-<a href="https://github.com/pvhNam/TMDT_CK">
-  <img src="https://github-readme-stats.vercel.app/api/pin/?username=pvhNam&repo=TMDT_CK&theme=tokyonight&hide_border=true" alt="Repo card" />
-</a>
-
-<br/><br/>
-
-[![Owner](https://img.shields.io/badge/Owner-%40pvhNam-181717?style=for-the-badge&logo=github)](https://github.com/pvhNam)
-[![Contributors](https://img.shields.io/badge/Contributors-View%20all-2E86DE?style=for-the-badge)](https://github.com/pvhNam/TMDT_CK/graphs/contributors)
-[![Issues](https://img.shields.io/badge/Issues-Report%20a%20bug-E74C3C?style=for-the-badge)](https://github.com/pvhNam/TMDT_CK/issues)
-
-</div>
-
-<a id="ghi-nhan"></a>
-
-## 🙏 Ghi nhận
-
-- [Firebase](https://firebase.google.com/) — xác thực và cơ sở dữ liệu
-- [VNPay](https://vnpay.vn/) — cổng thanh toán
-- [Mermaid](https://mermaid.js.org/) — sơ đồ trong tài liệu
-- [Shields.io](https://shields.io/), [Skill Icons](https://skillicons.dev/), [Capsule Render](https://github.com/kyechan99/capsule-render), [readme-typing-svg](https://github.com/DenverCoder1/readme-typing-svg), [github-readme-stats](https://github.com/anuraghazra/github-readme-stats) — huy hiệu và hình minh họa
-
-<div align="center">
-
-<br/>
-
-⭐ **Nếu thấy dự án hữu ích, hãy tặng một star nhé!** ⭐
-
-<a href="#top">⬆️ Về đầu trang</a>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F2027,50:2E86DE,100:8E44AD&height=120&section=footer" alt="footer" width="100%"/>
+Đồ án thực hiện bởi nhóm **NT Fashion** · [Kho mã nguồn](https://github.com/pvhNam/nt-fashion-ecommerce-testing)
 
 </div>
